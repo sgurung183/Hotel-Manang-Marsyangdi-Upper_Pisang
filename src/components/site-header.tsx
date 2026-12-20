@@ -1,28 +1,23 @@
 "use client";
 
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useState } from "react";
+import { hotel, inquiryPath, primaryNav } from "@/content/site";
 
-const navItems = [
-  { label: "Stay", href: "#stay" },
-  { label: "Dining", href: "#dining" },
-  { label: "About", href: "#about" },
-  { label: "Location", href: "#location" },
-];
-
-export function SiteHeader() {
+export function SiteHeader({ variant }: { variant: "overlay" | "solid" }) {
+  const pathname = usePathname();
   const [menuOpen, setMenuOpen] = useState(false);
+  const closeMenu = () => setMenuOpen(false);
 
   return (
-    <header className="site-header">
-      <a className="brand" href="#" aria-label="Hotel Manang Marsyangdi home">
-        <span className="brand-mark" aria-hidden="true">
-          H
-        </span>
+    <header className={`site-header ${variant === "solid" ? "is-solid" : "is-overlay"}`}>
+      <Link className="brand" href="/" aria-label={`${hotel.name} home`} onClick={closeMenu}>
         <span className="brand-copy">
-          <strong>Hotel Manang Marsyangdi</strong>
-          <small>Upper Pisang · Manang · Nepal</small>
+          <strong>{hotel.name}</strong>
+          <small>{hotel.locationTagline}</small>
         </span>
-      </a>
+      </Link>
 
       <button
         className="menu-button"
@@ -41,14 +36,24 @@ export function SiteHeader() {
         className={`primary-nav ${menuOpen ? "is-open" : ""}`}
         aria-label="Primary navigation"
       >
-        {navItems.map((item) => (
-          <a key={item.href} href={item.href} onClick={() => setMenuOpen(false)}>
+        {primaryNav.map((item) => (
+          <Link
+            key={item.href}
+            href={item.href}
+            aria-current={pathname === item.href ? "page" : undefined}
+            onClick={closeMenu}
+          >
             {item.label}
-          </a>
+          </Link>
         ))}
-        <a className="nav-inquiry" href="#inquiry" onClick={() => setMenuOpen(false)}>
+        <Link
+          className="nav-inquiry"
+          href={inquiryPath}
+          aria-current={pathname === inquiryPath ? "page" : undefined}
+          onClick={closeMenu}
+        >
           Make an inquiry
-        </a>
+        </Link>
       </nav>
     </header>
   );
