@@ -3,8 +3,9 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowIcon, PhoneIcon, PinIcon, ShowerIcon, WifiIcon } from "@/components/icons";
 import { GoogleMap } from "@/components/google-map";
+import { StayPhotoScroll } from "@/components/stay-photo-scroll";
 import { contactChannels, facebook, hotel, inquiryLabel, seo, siteOrigin } from "@/content/site";
-import { homePreview, photos } from "@/content/photos";
+import { photos } from "@/content/photos";
 
 const shareImage = {
   src: "/images/garden-prayer-flags-1280.webp",
@@ -69,7 +70,7 @@ export default function Home() {
             src={photos.gardenPrayerFlags.src}
             alt={photos.gardenPrayerFlags.alt}
             fill
-            priority
+            preload
             sizes="100vw"
             className="photo"
           />
@@ -133,15 +134,7 @@ export default function Home() {
         </div>
 
         <article className="feature-card">
-          <div className="feature-art">
-            <Image
-              src={photos.roomTwoBeds.src}
-              alt={photos.roomTwoBeds.alt}
-              fill
-              sizes="(max-width: 900px) 100vw, 60vw"
-              className="photo"
-            />
-          </div>
+          <StayPhotoScroll />
           <div className="feature-copy">
             <p className="card-label">Accommodation</p>
             <h3>Rooms &amp; guesthouse stays</h3>
@@ -151,28 +144,6 @@ export default function Home() {
             </Link>
           </div>
         </article>
-        <div className="stay-gallery">
-          <figure className="stay-gallery-wide">
-            <Image
-              src={photos.cottagesAndGarden.src}
-              alt={photos.cottagesAndGarden.alt}
-              width={photos.cottagesAndGarden.width}
-              height={photos.cottagesAndGarden.height}
-              sizes="(max-width: 900px) 100vw, 60vw"
-            />
-            <figcaption>The cottages and garden</figcaption>
-          </figure>
-          <figure className="stay-gallery-tall">
-            <Image
-              src={photos.cabinBedroom.src}
-              alt={photos.cabinBedroom.alt}
-              width={photos.cabinBedroom.width}
-              height={photos.cabinBedroom.height}
-              sizes="(max-width: 900px) 70vw, 30vw"
-            />
-            <figcaption>A cabin bedroom</figcaption>
-          </figure>
-        </div>
       </section>
 
       <section className="dining section" id="dining">
@@ -198,14 +169,6 @@ export default function Home() {
             />
           </div>
         </article>
-        <div className="dining-supporting">
-          {([photos.nepaliMeal, photos.platedMeal] as const).map((photo) => (
-            <figure key={photo.src}>
-              <Image src={photo.src} alt={photo.alt} width={photo.width} height={photo.height} sizes="(max-width: 900px) 50vw, 25vw" />
-              <figcaption>{photo.caption}</figcaption>
-            </figure>
-          ))}
-        </div>
       </section>
 
       <section className="surroundings section surface" aria-labelledby="surroundings-title">
@@ -233,31 +196,17 @@ export default function Home() {
             </figure>
           ))}
         </div>
-        <p className="surroundings-note">Seasonal views from the hotel. Conditions vary through the year.</p>
-      </section>
-
-      <section className="gallery-preview section" aria-labelledby="preview-title">
-        <div className="section-heading">
-          <div>
-            <p className="section-kicker">Gallery</p>
-            <h2 id="preview-title">
-              A look <em>around.</em>
-            </h2>
+        <div className="surroundings-footer">
+          <div className="surroundings-gallery-link">
+            <h3>Explore the <em>hotel in pictures.</em></h3>
+            <Link className="text-link" href="/gallery">
+              View the gallery <ArrowIcon />
+            </Link>
           </div>
-          <Link className="text-link" href="/gallery">
-            View all photographs <ArrowIcon />
-          </Link>
         </div>
-        <ul className="preview-grid">
-          {homePreview.map((key) => (
-            <li key={key}>
-              <Image src={photos[key].src} alt={photos[key].alt} width={photos[key].width} height={photos[key].height} sizes="(max-width: 900px) 50vw, 25vw" />
-            </li>
-          ))}
-        </ul>
       </section>
 
-      <section className="location section surface" id="location">
+      <section className="location section" id="location">
         <GoogleMap className="location-art" />
         <div className="location-copy">
           <p className="section-kicker">Find us</p>

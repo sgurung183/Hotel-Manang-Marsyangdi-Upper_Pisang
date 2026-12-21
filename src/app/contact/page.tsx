@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ContactSection } from "@/components/contact-section";
 import { PageHero } from "@/components/page-hero";
+import { photos } from "@/content/photos";
 import { contactChannels, seo } from "@/content/site";
 import { getChannels, getPublicEmail } from "@/lib/contact";
 import { pageMetadata } from "@/lib/metadata";
@@ -15,10 +16,7 @@ export default function ContactPage() {
         kicker="Plan your stay"
         title="Contact the hotel"
         lede="Send a reservation inquiry or reach the family directly. Reservations and prices are confirmed directly by management."
-        imageLabel="Village photograph placeholder"
-        image="/images/lodge-gateway.webp"
-        imageAlt="The lodge's ornate carved wooden gateway with its welcome sign"
-        imagePosition="center 30%"
+        photo={photos.lodgeGateway}
       />
       <ContactSection channels={getChannels()} phones={contactChannels.phones} publicEmail={getPublicEmail()} />
       <p className="contact-more">

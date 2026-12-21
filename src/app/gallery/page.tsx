@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { GalleryGrid } from "@/components/gallery-grid";
 import { PageHero } from "@/components/page-hero";
-import { galleryItems } from "@/content/photos";
+import { galleryItems, photos } from "@/content/photos";
 import { seo } from "@/content/site";
 import { pageMetadata } from "@/lib/metadata";
 
@@ -14,9 +14,7 @@ export default function GalleryPage() {
         kicker="Photographs"
         title="Gallery"
         lede="The hotel, its rooms and dining room, the food, and the mountains and village of Upper Pisang."
-        imageLabel="Gallery photograph placeholder"
-        image="/images/dining-room-copperware.webp"
-        imageAlt="Dining room with copperware, cushioned benches and mountain views"
+        photo={photos.chrysanthemums}
       />
       <section className="section page-section">
         <GalleryGrid items={galleryItems} />

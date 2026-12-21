@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { ArmchairIcon, FlameIcon, MountainIcon, UtensilsIcon } from "@/components/icons";
 import { PageHero } from "@/components/page-hero";
 import { PhotoCarousel } from "@/components/photo-carousel";
-import { diningRoomSlides, foodSlides } from "@/content/photos";
+import { diningRoomSlides, foodSlides, photos } from "@/content/photos";
 import { seo } from "@/content/site";
 import { pageMetadata } from "@/lib/metadata";
 
@@ -25,9 +25,7 @@ export default function DiningPage() {
           "Enjoy hearty, home-cooked meals prepared over a wood-fired hearth in our traditional Himalayan dining room. Our wood-burning stove offers a warm retreat after a long day on the trail.",
           "Relax, share stories with fellow travelers, and take in the beautiful mountain views of Upper Pisang.",
         ]}
-        imageLabel="Dining photograph placeholder"
-        image="/images/dining-lodge-woodstove.webp"
-        imageAlt="Rustic mountain dining room with a central stove and windows facing the valley"
+        photo={photos.diningWoodstove}
         imagePosition="47% center"
         fitViewport
       >

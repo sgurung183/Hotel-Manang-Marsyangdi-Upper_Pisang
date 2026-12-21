@@ -225,14 +225,14 @@ export const galleryOrder: PhotoKey[] = [
 
 /** Homepage gallery: a curated eight, mixing portrait and landscape. */
 export const homePreview: PhotoKey[] = [
-  "cottagesAndGarden",
   "lodgeGateway",
-  "nepaliMeal",
-  "cabinBedroom",
   "aerialCompound",
-  "snowyCabins",
-  "diningCopperware",
   "hearthKitchen",
+  "alpineVillage",
+  "snowyHillside",
+  "diningCopperware",
+  "snowyCabins",
+  "prayerFlagsSnowy",
 ];
 
 export type PhotoSlide = {

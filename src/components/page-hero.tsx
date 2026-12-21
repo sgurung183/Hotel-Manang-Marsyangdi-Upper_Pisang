@@ -1,14 +1,12 @@
 import Image from "next/image";
-import { PlaceholderImage } from "@/components/placeholder-image";
+import type { Photo } from "@/content/photos";
 
 export function PageHero({
   kicker,
   title,
   lede,
   children,
-  imageLabel,
-  image,
-  imageAlt,
+  photo,
   imagePosition,
   fitViewport,
 }: {
@@ -18,9 +16,7 @@ export function PageHero({
   lede: string | string[];
   /** Optional extra content under the lede, e.g. a feature list. */
   children?: React.ReactNode;
-  imageLabel: string;
-  image?: string;
-  imageAlt?: string;
+  photo: Photo;
   /** CSS object-position, for portrait photos that need a specific crop. */
   imagePosition?: string;
   /** On desktop, size the whole hero to the viewport below the header so all of it is visible. */
@@ -38,18 +34,17 @@ export function PageHero({
         ))}
         {children}
       </div>
-      {image ? (
-        <div className="page-hero-art placeholder-frame">
-          <Image src={image} alt={imageAlt ?? ""} fill priority sizes="(max-width: 900px) 100vw, 50vw" className="photo" style={imagePosition ? { objectPosition: imagePosition } : undefined} />
-        </div>
-      ) : (
-        <PlaceholderImage label={imageLabel} className="page-hero-art">
-          <div className="hero-sun" />
-          <div className="mountain mountain-back" />
-          <div className="mountain mountain-mid" />
-          <div className="mountain mountain-front" />
-        </PlaceholderImage>
-      )}
+      <div className="page-hero-art placeholder-frame">
+        <Image
+          src={photo.src}
+          alt={photo.alt}
+          fill
+          preload
+          sizes="(max-width: 900px) 100vw, 50vw"
+          className="photo"
+          style={{ objectPosition: imagePosition ?? photo.position }}
+        />
+      </div>
     </section>
   );
 }

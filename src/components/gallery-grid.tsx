@@ -126,6 +126,7 @@ export function GalleryGrid({ items }: { items: GalleryItem[] }) {
                 width={item.width}
                 height={item.height}
                 sizes="(max-width: 640px) 50vw, (max-width: 1024px) 50vw, 33vw"
+                style={item.position ? { objectPosition: item.position } : undefined}
               />
             </span>
             <span>{item.categories[0]}</span>

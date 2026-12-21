@@ -20,9 +20,7 @@ export default function LocationPage() {
         kicker="Find us"
         title="Upper Pisang, Manang"
         lede={hotel.locationDescription}
-        imageLabel="Landscape photograph placeholder"
-        image="/images/aerial-view-compound.webp"
-        imageAlt="Aerial view of the hotel compound in Upper Pisang"
+        photo={photos.aerialCompound}
       >
         <div className="landmark-note">
           <PinIcon />

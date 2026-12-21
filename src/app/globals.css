@@ -393,13 +393,12 @@ h1 em {
 }
 
 .hero-art > .photo {
-  object-position: 40% 0%;
+  object-position: 34% top;
 }
 
-@media (max-width: 640px) {
-  /* Keep the peak and the building in frame on tall, narrow screens. */
-  .hero-art > .photo {
-    object-position: 34% 0%;
+@media (min-width: 901px) {
+  .hero {
+    height: clamp(var(--hero-height-home), 75vw, 108svh);
   }
 }
 
@@ -554,8 +553,7 @@ h1 em {
   gap: 16px;
 }
 
-.surroundings-grid figure,
-.preview-grid li {
+.surroundings-grid figure {
   position: relative;
   margin: 0;
   overflow: hidden;
@@ -575,78 +573,86 @@ h1 em {
   object-fit: cover;
 }
 
-.surroundings-note {
-  margin: 14px 0 0;
-  color: var(--muted);
-  font-size: 14px;
+.surroundings-footer {
+  margin-top: clamp(24px, 3vw, 40px);
+  text-align: center;
 }
 
-/* Gallery preview: natural proportions, editorial columns. */
-.preview-grid {
-  columns: 4;
-  column-gap: 16px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
+.surroundings-gallery-link {
+  max-width: 680px;
+  margin-inline: auto;
 }
 
-.preview-grid li {
-  margin: 0 0 16px;
-  break-inside: avoid;
+.surroundings-gallery-link h3 {
+  margin: 0 0 10px;
+  font-size: clamp(26px, 3vw, 36px);
 }
 
-.preview-grid img {
-  display: block;
-  width: 100%;
-  height: auto;
-  transition: transform 700ms ease;
+.stay-photo-scroll {
+  position: relative;
+  min-height: 320px;
+  height: 100%;
+  overflow: hidden;
 }
 
-.preview-grid li:hover img {
-  transform: scale(1.04);
+.stay .feature-card {
+  min-height: clamp(320px, 33vw, 430px);
 }
 
-/* Home: supporting photographs beneath the rooms and dining features. */
-.stay-gallery,
-.dining-supporting {
-  display: grid;
-  gap: 16px;
-  margin-top: 16px;
+.stay-photo-slide .photo {
+  object-fit: cover;
 }
 
-.stay-gallery {
-  grid-template-columns: 1.6fr 1fr;
-  align-items: start;
+@media (max-width: 900px) {
+  .stay-photo-scroll {
+    height: auto;
+    aspect-ratio: 4 / 3;
+  }
 }
 
-.dining-supporting {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  max-width: 720px;
-  margin-left: auto;
+.stay-photo-track {
+  display: flex;
+  height: 100%;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  scrollbar-width: none;
 }
 
-.stay-gallery figure,
-.dining-supporting figure {
-  margin: 0;
+.stay-photo-track::-webkit-scrollbar {
+  display: none;
 }
 
-.stay-gallery img,
-.dining-supporting img {
-  display: block;
-  width: 100%;
-  height: auto;
+.stay-photo-slide {
+  position: relative;
+  flex: 0 0 100%;
+  scroll-snap-align: start;
+}
+
+.stay-photo-scroll button {
+  position: absolute;
+  top: 50%;
+  width: 44px;
+  height: 44px;
+  transform: translateY(-50%);
+  border: 1px solid var(--ivory);
   border-radius: var(--radius);
+  background: rgb(38 61 50 / 0.8);
+  color: var(--ivory);
+  font-size: 30px;
+  cursor: pointer;
 }
 
-.stay-gallery figcaption,
-.dining-supporting figcaption {
-  padding-top: 8px;
-  color: var(--muted);
-  font-size: 14px;
+.stay-photo-prev { left: 12px; }
+.stay-photo-next { right: 12px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .stay-photo-track { scroll-behavior: auto; }
 }
 
 /* ---------- Location ---------- */
 .location {
+  background: var(--ivory);
   display: grid;
   grid-template-columns: 1.4fr 1fr;
   gap: clamp(24px, 4vw, 64px);
@@ -1136,7 +1142,7 @@ nav.footer-col a,
   border-radius: var(--radius);
 }
 
-/* ---------- Gallery (masonry) ---------- */
+/* ---------- Gallery ---------- */
 .gallery-filters {
   display: flex;
   flex-wrap: wrap;
@@ -1169,14 +1175,16 @@ nav.footer-col a,
 }
 
 .gallery-grid {
-  columns: 3 280px;
-  column-gap: 16px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px 16px;
 }
 
 .gallery-tile {
   display: block;
+  min-width: 0;
   width: 100%;
-  margin: 0 0 16px;
+  margin: 0;
   padding: 0;
   border: 0;
   background: transparent;
@@ -1184,11 +1192,11 @@ nav.footer-col a,
   text-align: left;
   font: inherit;
   cursor: pointer;
-  break-inside: avoid;
 }
 
 .gallery-tile > span:first-child {
   display: block;
+  aspect-ratio: 4 / 3;
   overflow: hidden;
   border-radius: var(--radius);
   background: var(--border);
@@ -1197,7 +1205,8 @@ nav.footer-col a,
 .gallery-tile img {
   display: block;
   width: 100%;
-  height: auto;
+  height: 100%;
+  object-fit: cover;
   transition: transform 700ms ease, opacity 300ms ease;
 }
 
@@ -1332,12 +1341,9 @@ nav.footer-col a,
 /* ---------- Tablet ---------- */
 @media (max-width: 1024px) {
   .gallery-grid {
-    columns: 2;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .preview-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
 }
 
 @media (max-width: 900px) {
@@ -1506,7 +1512,7 @@ nav.footer-col a,
 
   .hero {
     min-height: 600px;
-    height: 88svh;
+    height: 82svh;
   }
 
   .hero-art::after {
@@ -1532,18 +1538,8 @@ nav.footer-col a,
     gap: 4px;
   }
 
-  .preview-grid,
   .gallery-grid {
-    gap: 10px;
-  }
-
-  .gallery-grid {
-    columns: 2;
-    column-gap: 10px;
-  }
-
-  .gallery-tile {
-    margin-bottom: 10px;
+    gap: 18px 10px;
   }
 
 }
@@ -2274,25 +2270,19 @@ nav.footer-col a,
     aspect-ratio: 4 / 3;
   }
 
-  .preview-grid {
-    columns: 2;
-  }
 
-  .stay-gallery {
-    grid-template-columns: 1fr 1fr;
-  }
 
-  .dining-supporting {
-    max-width: none;
-  }
+}
+
+.page-hero-actions {
+  margin-top: 24px;
 }
 
 .room-gallery {
   display: grid;
-  grid-template-columns: 1fr 1.5fr;
-  gap: 16px;
-  align-items: start;
-  margin: 48px 0;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(16px, 2vw, 24px);
+  margin-top: 24px;
 }
 
 .room-gallery figure {
@@ -2303,6 +2293,8 @@ nav.footer-col a,
   display: block;
   width: 100%;
   height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
   border-radius: var(--radius);
 }
 
