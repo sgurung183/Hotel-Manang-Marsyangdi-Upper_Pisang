@@ -11,6 +11,7 @@ export function pageMetadata(title: string, description: string, path: string): 
       title: shareTitle,
       description,
       type: "website",
+      images: [{ url: "/images/garden-prayer-flags-1280.webp", width: 1280, height: 960, alt: "Garden, prayer flags and snow-capped peaks at Hotel Manang Marsyangdi" }],
     },
   };
 }

@@ -1,0 +1,9 @@
+# Copy to .dev.vars for `npx wrangler pages dev out` (local Pages Functions). .dev.vars is git-ignored.
+# Mock mode skips email delivery and returns a clearly flagged success. NEVER set it in production.
+INQUIRY_MOCK_MODE=true
+# Cloudflare's always-pass Turnstile test secret (pairs with the test site key in .env.example).
+TURNSTILE_SECRET_KEY=1x0000000000000000000000000000000AA
+# To test real email delivery locally, remove INQUIRY_MOCK_MODE and set these with an approved TEST recipient:
+# HOTEL_RESERVATION_EMAIL=you@your-test-inbox.example
+# EMAIL_FROM_ADDRESS="Hotel Manang Marsyangdi <onboarding@resend.dev>"
+# RESEND_API_KEY=re_xxxxxxxx

@@ -1,28 +1,33 @@
 "use client";
 
+import Image from "next/image";
 import { useEffect, useId, useMemo, useRef, useState } from "react";
-import { galleryCategories, type GalleryCategory, type GalleryItem } from "@/content/site";
-import { PlaceholderImage } from "@/components/placeholder-image";
+import { galleryCategories, type GalleryCategory, type GalleryItem } from "@/content/photos";
 
-type Filter = GalleryCategory | "All";
+type Filter = GalleryCategory | "All Photos";
 
 export function GalleryGrid({ items }: { items: GalleryItem[] }) {
-  const [category, setCategory] = useState<Filter>("All");
+  const [category, setCategory] = useState<Filter>("All Photos");
   const [activeId, setActiveId] = useState<string | null>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
+  const dialogRef = useRef<HTMLDivElement>(null);
+  const triggerRef = useRef<HTMLElement | null>(null);
   const visibleRef = useRef<GalleryItem[]>([]);
   const indexRef = useRef(-1);
   const titleId = useId();
 
   const visible = useMemo(
-    () => (category === "All" ? items : items.filter((item) => item.category === category)),
+    () => (category === "All Photos" ? items : items.filter((item) => item.categories.includes(category))),
     [category, items],
   );
   const activeIndex = visible.findIndex((item) => item.id === activeId);
   const active = activeIndex >= 0 ? visible[activeIndex] : null;
   const lightboxOpen = Boolean(active);
-  visibleRef.current = visible;
-  indexRef.current = activeIndex;
+
+  useEffect(() => {
+    visibleRef.current = visible;
+    indexRef.current = activeIndex;
+  }, [visible, activeIndex]);
 
   useEffect(() => {
     if (!lightboxOpen) {
@@ -30,6 +35,7 @@ export function GalleryGrid({ items }: { items: GalleryItem[] }) {
     }
 
     closeRef.current?.focus();
+    const trigger = triggerRef.current;
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
 
@@ -38,6 +44,18 @@ export function GalleryGrid({ items }: { items: GalleryItem[] }) {
       const index = indexRef.current;
       if (event.key === "Escape") {
         setActiveId(null);
+      }
+      if (event.key === "Tab" && dialogRef.current) {
+        const focusable = dialogRef.current.querySelectorAll<HTMLElement>("button");
+        const first = focusable[0];
+        const last = focusable[focusable.length - 1];
+        if (event.shiftKey && document.activeElement === first) {
+          event.preventDefault();
+          last.focus();
+        } else if (!event.shiftKey && document.activeElement === last) {
+          event.preventDefault();
+          first.focus();
+        }
       }
       if (!current.length || index < 0) {
         return;
@@ -54,6 +72,7 @@ export function GalleryGrid({ items }: { items: GalleryItem[] }) {
     return () => {
       document.body.style.overflow = previousOverflow;
       document.removeEventListener("keydown", onKeyDown);
+      trigger?.focus();
     };
   }, [lightboxOpen]);
 
@@ -73,8 +92,8 @@ export function GalleryGrid({ items }: { items: GalleryItem[] }) {
   return (
     <div>
       <div className="gallery-filters" role="toolbar" aria-label="Gallery categories">
-        <button type="button" aria-pressed={category === "All"} onClick={() => chooseCategory("All")}>
-          All
+        <button type="button" aria-pressed={category === "All Photos"} onClick={() => chooseCategory("All Photos")}>
+          All Photos
         </button>
         {galleryCategories.map((item) => (
           <button
@@ -94,19 +113,22 @@ export function GalleryGrid({ items }: { items: GalleryItem[] }) {
             key={item.id}
             type="button"
             className="gallery-tile"
-            aria-label={`Open ${item.category} image`}
-            onClick={() => setActiveId(item.id)}
+            aria-label={`Open photo: ${item.caption}`}
+            onClick={(event) => {
+              triggerRef.current = event.currentTarget;
+              setActiveId(item.id);
+            }}
           >
             <span aria-hidden="true">
-              {item.src ? (
-                // Real photographs are added through the content file. None are shipped yet.
-                // eslint-disable-next-line @next/next/no-img-element
-                <img src={item.src} alt="" />
-              ) : (
-                <PlaceholderImage label={item.label} />
-              )}
+              <Image
+                src={item.src}
+                alt=""
+                width={item.width}
+                height={item.height}
+                sizes="(max-width: 640px) 50vw, (max-width: 1024px) 50vw, 33vw"
+              />
             </span>
-            <span>{item.category}</span>
+            <span>{item.categories[0]}</span>
           </button>
         ))}
       </div>
@@ -114,19 +136,21 @@ export function GalleryGrid({ items }: { items: GalleryItem[] }) {
       {active ? (
         <div className="lightbox" role="presentation" onClick={() => setActiveId(null)}>
           <div
+            ref={dialogRef}
             className="lightbox-dialog"
             role="dialog"
             aria-modal="true"
             aria-labelledby={titleId}
             onClick={(event) => event.stopPropagation()}
           >
-            <p id={titleId}>{active.category}</p>
-            {active.src ? (
-              // eslint-disable-next-line @next/next/no-img-element
-              <img src={active.src} alt={active.alt} />
-            ) : (
-              <PlaceholderImage label={active.label} className="lightbox-art" />
-            )}
+            <p id={titleId}>{active.caption}</p>
+            <Image
+              src={active.src}
+              alt={active.alt}
+              width={active.width}
+              height={active.height}
+              sizes="(max-width: 960px) 100vw, 960px"
+            />
             <p className="lightbox-caption">{active.alt}</p>
             <div className="lightbox-controls">
               <button type="button" onClick={() => step(-1)}>

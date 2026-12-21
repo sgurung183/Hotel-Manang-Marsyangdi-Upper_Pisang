@@ -5,31 +5,58 @@ export const hotel = {
   district: "Manang",
   country: "Nepal",
   region: "Annapurna Circuit",
+  /** One-line location used in the contact section, footer and emails. */
+  locationLine: "Upper Pisang, Manang, Nepal",
+  /** Owner-confirmed landmark. Reuse wherever the hotel's position is described. */
+  landmark: { label: "Nearby landmark", text: "Directly opposite Pisang School" },
+  /** Location description used in the "Find us" section. */
+  locationDescription:
+    "Nestled in the Himalayan village of Upper Pisang, Hotel Manang Marsyangdi is located along the Annapurna Circuit in the Manang district of Nepal, directly opposite Pisang School.",
 } as const;
 
+/** Single source of truth for public contact details. Components, the footer, structured data and the
+ * inquiry emails all read from here. Flip `verified` to publish a channel. */
 export const contactChannels = {
-  phone: null as string | null,
-  email: null as string | null,
-  /** Digits only, country code included, no plus sign. Null until the hotel provides it. */
-  whatsappE164: null as string | null,
-  coordinates: null as { latitude: number; longitude: number } | null,
+  /** Owner-provided telephone numbers (reconfirm they are current before launch). */
+  phones: [
+    { display: "+977 9813432745", tel: "+9779813432745" },
+    { display: "+977 9846229535", tel: "+9779846229535" },
+  ],
+  /** Viber and WhatsApp numbers are NOT confirmed yet. Candidates only; hidden in production until verified. */
+  viber: { number: "+9779813432745", verified: false },
+  whatsapp: { number: "+9779813432745", verified: false },
+  /** Temporary placeholder. Never published or emailed in production until replaced and verified. */
+  email: { address: "reservations@example.com", verified: false },
+  /** Pin supplied by the owner from Google Maps (Plus Code J582+GQ Pisang). */
+  coordinates: { latitude: 28.616430967129485, longitude: 84.15186695504848 } as {
+    latitude: number;
+    longitude: number;
+  } | null,
+  plusCode: "J582+GQ Pisang",
+  /** Landmark description supplied by the owner. No distances have been confirmed. */
+  landmark: "Opposite the Pisang school and health post.",
+};
+
+/** Official Facebook page supplied by the owner. m.me opens Messenger directly. */
+export const facebook = {
+  profileUrl: "https://www.facebook.com/profile.php?id=100076464880373",
+  messengerUrl: "https://m.me/100076464880373",
 };
 
 export const primaryNav = [
-  { label: "Stay", href: "/rooms" },
+  { label: "Home", href: "/" },
+  { label: "Rooms", href: "/rooms" },
   { label: "Dining", href: "/dining" },
   { label: "Gallery", href: "/gallery" },
-  { label: "About", href: "/about" },
   { label: "Location", href: "/location" },
-] as const;
-
-export const footerNav = [
-  ...primaryNav,
   { label: "Contact", href: "/contact" },
-  { label: "FAQ", href: "/faq" },
 ] as const;
 
-export const inquiryPath = "/contact";
+export const footerNav = [...primaryNav, { label: "FAQ", href: "/faq" }] as const;
+
+/** Primary reservation CTAs open the inline inquiry form on the contact page. */
+export const inquiryPath = "/contact#inquiry";
+export const inquiryLabel = "Inquire About a Stay";
 
 export const seo = {
   home: {
@@ -45,17 +72,12 @@ export const seo = {
   dining: {
     title: "Restaurant and dining",
     description:
-      "Dining at Hotel Manang Marsyangdi in Upper Pisang, Manang. Nepali meals, breakfast, and drinks will be described when the hotel confirms the menu.",
+      "Traditional dining at Hotel Manang Marsyangdi in Upper Pisang, Manang: home-cooked meals prepared over a wood-fired hearth, in a dining room warmed by a wood-burning stove.",
   },
   gallery: {
     title: "Gallery",
     description:
-      "Gallery for Hotel Manang Marsyangdi in Upper Pisang, Manang. Property photographs will replace these labeled placeholders.",
-  },
-  about: {
-    title: "About us",
-    description:
-      "About Hotel Manang Marsyangdi, a family-operated hotel in Upper Pisang, Manang, Nepal, on the Annapurna Circuit.",
+      "Gallery for Hotel Manang Marsyangdi in Upper Pisang, Manang. Photographs of the hotel, rooms, dining room, food, and Upper Pisang.",
   },
   location: {
     title: "Location",
@@ -63,9 +85,9 @@ export const seo = {
       "Hotel Manang Marsyangdi is in Upper Pisang, Manang, Nepal, on the Annapurna Circuit. Directions and coordinates will be added when the hotel confirms them.",
   },
   contact: {
-    title: "Contact and reservation inquiry",
+    title: "Contact and reservations",
     description:
-      "Contact Hotel Manang Marsyangdi in Upper Pisang, Manang. A reservation inquiry does not guarantee a room until the hotel confirms availability.",
+      "Contact Hotel Manang Marsyangdi in Upper Pisang, Manang. Call, WhatsApp or message the family directly. Reservations and prices are confirmed directly by management.",
   },
   faq: {
     title: "Trekker FAQ",
@@ -79,7 +101,6 @@ export const publicPaths = [
   "/rooms",
   "/dining",
   "/gallery",
-  "/about",
   "/location",
   "/contact",
   "/faq",
@@ -113,66 +134,6 @@ export const rooms: RoomListing[] = [
     notes: null,
     imageLabel: "Room photograph placeholder",
   },
-];
-
-export const diningTopics = [
-  {
-    title: "Traditional Nepali food",
-    text: "This section is reserved for the hotel’s Nepali dishes. Specific dishes are not listed until the kitchen confirms them.",
-  },
-  {
-    title: "Dal bhat",
-    text: "Dal bhat will be described here if the hotel confirms it is served, including what a meal includes.",
-  },
-  {
-    title: "Breakfast",
-    text: "Breakfast hours and what is offered will be added after the hotel confirms them.",
-  },
-  {
-    title: "Vegetarian options",
-    text: "Vegetarian choices will be listed only after the hotel confirms what the kitchen can prepare.",
-  },
-  {
-    title: "Tea and coffee",
-    text: "Tea and coffee service will be described when the hotel confirms what is available.",
-  },
-] as const;
-
-export const galleryCategories = [
-  "Hotel exterior",
-  "Rooms",
-  "Restaurant",
-  "Food",
-  "Mountain scenery",
-  "Upper Pisang village",
-  "Surrounding landscapes",
-] as const;
-
-export type GalleryCategory = (typeof galleryCategories)[number];
-
-export type GalleryItem = {
-  id: string;
-  category: GalleryCategory;
-  alt: string;
-  label: string;
-  /** Set when a real property photograph is available. */
-  src: string | null;
-};
-
-export const galleryItems: GalleryItem[] = [
-  { id: "photo-1", category: "Hotel exterior", src: "/images/lodge-gateway.webp", label: "The lodge's ornate gateway and sign", alt: "The lodge's ornate gateway and sign." },
-  { id: "photo-2", category: "Hotel exterior", src: "/images/aerial-view-compound.webp", label: "Aerial view of the hotel compound", alt: "Aerial view of the hotel compound." },
-  { id: "photo-3", category: "Rooms", src: "/images/room-two-beds.webp", label: "Wood-panelled room with two beds and an attached bathroom", alt: "Wood-panelled room with two beds and an attached bathroom." },
-  { id: "photo-4", category: "Restaurant", src: "/images/dining-room-stove.webp", label: "Dining room with a central stove", alt: "Dining room with a central stove." },
-  { id: "photo-5", category: "Restaurant", src: "/images/dining-room-copperware.webp", label: "Dining room with copperware and mountain views", alt: "Dining room with copperware and mountain views." },
-  { id: "photo-6", category: "Restaurant", src: "/images/dining-floral-textiles.webp", label: "Window tables with floral place mats", alt: "Window tables with floral place mats." },
-  { id: "photo-7", category: "Restaurant", src: "/images/hearth-kitchen.webp", label: "Cooking on the hearth in the hotel kitchen", alt: "Cooking on the hearth in the hotel kitchen." },
-  { id: "photo-8", category: "Food", src: "/images/nepali-meal-floral-plates.webp", label: "A traditional Nepali meal on floral plates", alt: "A traditional Nepali meal on floral plates." },
-  { id: "photo-9", category: "Food", src: "/images/plated-meal-soup.webp", label: "A plated meal with soup and greens", alt: "A plated meal with soup and greens." },
-  { id: "photo-10", category: "Mountain scenery", src: "/images/golden-peaks-stone-lodge.webp", label: "Golden light on snow-capped peaks above the stone lodge", alt: "Golden light on snow-capped peaks above the stone lodge." },
-  { id: "photo-11", category: "Mountain scenery", src: "/images/prayer-flags-snowy-peaks.webp", label: "Prayer flags and snow-capped peaks", alt: "Prayer flags and snow-capped peaks." },
-  { id: "photo-12", category: "Upper Pisang village", src: "/images/snowy-hillside-village.webp", label: "Upper Pisang village and colourful cabins under light snow", alt: "Upper Pisang village and colourful cabins under light snow." },
-  { id: "photo-13", category: "Surrounding landscapes", src: "/images/alpine-village-snowy-peaks.webp", label: "A snow-capped peak above a guesthouse and garden", alt: "A snow-capped peak above a guesthouse and garden." },
 ];
 
 export type FaqItem = {
@@ -212,28 +173,15 @@ export const faqs: FaqItem[] = [
       "Hotel Manang Marsyangdi is in Upper Pisang, Manang, Nepal, on the Annapurna Circuit. Step-by-step directions have not been confirmed yet.",
   },
   {
-    question: "How do I request a reservation?",
+    question: "How do I reserve a room?",
     answer:
-      "Use the reservation inquiry form on the contact page once submissions are open. Submitting an inquiry does not guarantee a reservation. The hotel contacts you and confirms availability itself. Phone, email, and WhatsApp are not published yet.",
+      "Contact the hotel directly by telephone or Facebook Messenger (see the contact page). There is no online booking: management confirms availability and prices directly with you.",
   },
 ];
 
 export const inquiryDisclaimer =
-  "Submitting an inquiry does not guarantee a reservation. Our team will contact you to confirm availability.";
-
-export function getWhatsAppLink(message?: string): { href: string; external: boolean } {
-  if (!contactChannels.whatsappE164) {
-    return { href: "/contact#whatsapp", external: false };
-  }
-
-  const base = `https://wa.me/${contactChannels.whatsappE164}`;
-  if (!message) {
-    return { href: base, external: true };
-  }
-
-  return { href: `${base}?text=${encodeURIComponent(message)}`, external: true };
-}
+  "This is a reservation inquiry, not a confirmed booking. Our team will contact you directly to confirm availability and reservation details.";
 
 export function siteOrigin() {
-  return process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
+  return process.env.NEXT_PUBLIC_SITE_URL?.trim() || "http://localhost:3000";
 }

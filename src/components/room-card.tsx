@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import type { RoomListing } from "@/content/site";
 import { inquiryPath } from "@/content/site";
+import { photos } from "@/content/photos";
 import { ArrowIcon } from "@/components/icons";
 import { Unconfirmed } from "@/components/placeholder-image";
 
@@ -10,8 +11,8 @@ export function RoomCard({ room }: { room: RoomListing }) {
     <article className="room-listing">
       <div className="room-listing-art placeholder-frame">
         <Image
-          src="/images/room-two-beds.webp"
-          alt="Wood-panelled room with two beds and an attached bathroom"
+          src={photos.roomTwoBeds.src}
+          alt={photos.roomTwoBeds.alt}
           fill
           sizes="(max-width: 900px) 100vw, 50vw"
           className="photo"
@@ -64,7 +65,7 @@ export function RoomCard({ room }: { room: RoomListing }) {
           </div>
         </dl>
         <Link className="text-link" href={inquiryPath}>
-          Send an inquiry <ArrowIcon />
+          Inquire About This Room <ArrowIcon />
         </Link>
       </div>
     </article>

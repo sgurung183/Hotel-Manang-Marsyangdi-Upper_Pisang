@@ -1,11 +1,10 @@
 "use client";
 
 import { usePathname } from "next/navigation";
-import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
-import { WhatsAppButton } from "@/components/whatsapp-button";
 
-export function SiteShell({ children }: { children: React.ReactNode }) {
+/** Client wrapper for the header. The footer is rendered on the server and passed in, so contact data stays out of the browser bundle. */
+export function SiteShell({ children, footer }: { children: React.ReactNode; footer: React.ReactNode }) {
   const pathname = usePathname();
   const variant = pathname === "/" ? "overlay" : "solid";
 
@@ -16,8 +15,7 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
       </a>
       <SiteHeader variant={variant} />
       {children}
-      <SiteFooter />
-      <WhatsAppButton className="floating-whatsapp" label="WhatsApp contact" />
+      {footer}
     </>
   );
 }

@@ -2,16 +2,35 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useState } from "react";
-import { hotel, inquiryPath, primaryNav } from "@/content/site";
+import { useEffect, useState } from "react";
+import { hotel, inquiryLabel, inquiryPath, primaryNav } from "@/content/site";
 
 export function SiteHeader({ variant }: { variant: "overlay" | "solid" }) {
   const pathname = usePathname();
   const [menuOpen, setMenuOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
   const closeMenu = () => setMenuOpen(false);
 
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 24);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  useEffect(() => {
+    if (!menuOpen) return;
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setMenuOpen(false);
+    };
+    document.addEventListener("keydown", onKey);
+    return () => document.removeEventListener("keydown", onKey);
+  }, [menuOpen]);
+
   return (
-    <header className={`site-header ${variant === "solid" ? "is-solid" : "is-overlay"}`}>
+    <header className={`site-header ${variant === "solid" ? "is-solid" : "is-overlay"} ${
+        scrolled || menuOpen ? "is-scrolled" : ""
+      }`}>
       <Link className="brand" href="/" aria-label={`${hotel.name} home`} onClick={closeMenu}>
         <span className="brand-copy">
           <strong>{hotel.name}</strong>
@@ -49,10 +68,10 @@ export function SiteHeader({ variant }: { variant: "overlay" | "solid" }) {
         <Link
           className="nav-inquiry"
           href={inquiryPath}
-          aria-current={pathname === inquiryPath ? "page" : undefined}
+          aria-current={pathname === "/contact" ? "page" : undefined}
           onClick={closeMenu}
         >
-          Make an inquiry
+          {inquiryLabel}
         </Link>
       </nav>
     </header>

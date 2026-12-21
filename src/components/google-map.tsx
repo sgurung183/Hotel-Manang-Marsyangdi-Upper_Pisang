@@ -1,12 +1,12 @@
 import { contactChannels, hotel } from "@/content/site";
 
-/** Embeds Google Maps without an API key. Uses confirmed coordinates when available, otherwise a place search. */
+/** Embeds Google Maps without an API key. Uses confirmed coordinates when available, otherwise a search for the village only (a hotel-name search matched a wrong place). */
 export function GoogleMap({ className }: { className?: string }) {
   const coords = contactChannels.coordinates;
   const query = coords
     ? `${coords.latitude},${coords.longitude}`
-    : `${hotel.name}, ${hotel.village}, ${hotel.district}, ${hotel.country}`;
-  const src = `https://www.google.com/maps?q=${encodeURIComponent(query)}&z=14&output=embed`;
+    : `${hotel.village}, ${hotel.district}, ${hotel.country}`;
+  const src = `https://www.google.com/maps?q=${encodeURIComponent(query)}&z=${coords ? 16 : 14}&output=embed`;
 
   return (
     <div className={`map-embed ${className ?? ""}`}>
