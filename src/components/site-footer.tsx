@@ -3,9 +3,9 @@ import { contactChannels, facebook, hotel, inquiryLabel, inquiryPath } from "@/c
 import { getChannels, getPublicEmail } from "@/lib/contact";
 import { CopyrightYear } from "@/components/copyright-year";
 import {
-  FacebookIcon,
+  FacebookSolidIcon,
   MailIcon,
-  MessengerIcon,
+  MessengerSolidIcon,
   MountainRangeIcon,
   PhoneIcon,
   PinIcon,
@@ -29,8 +29,8 @@ export function SiteFooter() {
   const whatsapp = channels.find((c) => c.id === "whatsapp");
 
   const social = [
-    { label: "Facebook", href: facebook.profileUrl, icon: <FacebookIcon /> },
-    { label: "Messenger", href: facebook.messengerUrl, icon: <MessengerIcon /> },
+    { label: "Facebook", href: facebook.profileUrl, icon: <FacebookSolidIcon /> },
+    { label: "Messenger", href: facebook.messengerUrl, icon: <MessengerSolidIcon /> },
     ...(viber?.href ? [{ label: "Viber", href: viber.href, icon: <ViberLineIcon /> }] : []),
     ...(whatsapp?.href ? [{ label: "WhatsApp", href: whatsapp.href, icon: <WhatsAppIcon /> }] : []),
   ];
@@ -42,7 +42,6 @@ export function SiteFooter() {
           <MountainRangeIcon />
           <p className="footer-name">{hotel.name}</p>
           <p className="footer-tagline-caps">Upper Pisang · Nepal</p>
-          <p className="footer-tagline">Your home away from home in the Himalayas.</p>
         </div>
 
         <div className="footer-columns">

@@ -168,3 +168,23 @@ export function MountainRangeIcon() {
     </svg>
   );
 }
+
+/** Solid glyphs for places where the outline icons are too faint (footer social buttons). */
+export function FacebookSolidIcon() {
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor">
+      <path d="M13.5 21v-8.3h2.8l.4-3.3h-3.2V7.3c0-.9.3-1.6 1.6-1.6h1.7V2.8c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3v2.4H7.3v3.3h2.8V21z" />
+    </svg>
+  );
+}
+
+export function MessengerSolidIcon() {
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor">
+      <path
+        fillRule="evenodd"
+        d="M12 2C6.5 2 2 6.1 2 11.3c0 2.9 1.4 5.500 3.600 7.200V22l3.300-1.800c1 .3 2 .4 3.100.4 5.500 0 10-4.100 10-9.300S17.500 2 12 2Zm1 12.300-2.500-2.700-4.900 2.700 5.400-5.700 2.600 2.700 4.800-2.700z"
+      />
+    </svg>
+  );
+}

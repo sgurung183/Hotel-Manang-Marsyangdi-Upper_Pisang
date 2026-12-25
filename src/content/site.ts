@@ -60,7 +60,7 @@ export const inquiryLabel = "Inquire About a Stay";
 
 export const seo = {
   home: {
-    title: "Hotel Manang Marsyangdi | Upper Pisang, Manang",
+    title: "Hotel Manang Marsyangdi | Upper Pisang, Annapurna Circuit",
     description:
       "Hotel Manang Marsyangdi is a family-operated hotel in Upper Pisang, Manang, on the Annapurna Circuit in Nepal.",
   },

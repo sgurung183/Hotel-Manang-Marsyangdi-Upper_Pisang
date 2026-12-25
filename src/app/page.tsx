@@ -1,10 +1,13 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowIcon, PhoneIcon, PinIcon, ShowerIcon, WifiIcon } from "@/components/icons";
+import { ArrowIcon, MessengerIcon, PhoneIcon, PinIcon, ShowerIcon, WifiIcon } from "@/components/icons";
+import { MobileContactBar } from "@/components/mobile-contact-bar";
 import { GoogleMap } from "@/components/google-map";
+import { GuestReviews } from "@/components/guest-reviews";
 import { StayPhotoScroll } from "@/components/stay-photo-scroll";
-import { contactChannels, facebook, hotel, inquiryLabel, seo, siteOrigin } from "@/content/site";
+import { contactChannels, facebook, hotel, inquiryPath, seo, siteOrigin } from "@/content/site";
+import { googleReviews } from "@/content/reviews";
 import { photos } from "@/content/photos";
 
 const shareImage = {
@@ -18,13 +21,20 @@ export const metadata: Metadata = {
   title: { absolute: seo.home.title },
   description: seo.home.description,
   alternates: { canonical: "/" },
+  twitter: { card: "summary_large_image", title: "Hotel Manang Marsyangdi", description: "Your Himalayan home in Upper Pisang, Manang, Nepal.", images: [shareImage.src] },
   openGraph: {
     title: "Hotel Manang Marsyangdi",
     description: "Your Himalayan home in Upper Pisang, Manang, Nepal.",
     type: "website",
+    url: "/",
     images: [{ url: shareImage.src, width: shareImage.width, height: shareImage.height, alt: shareImage.alt }],
   },
 };
+
+const mainPhone = contactChannels.phones[0];
+const directionsUrl = contactChannels.coordinates
+  ? `https://www.google.com/maps/dir/?api=1&destination=${contactChannels.coordinates.latitude},${contactChannels.coordinates.longitude}`
+  : null;
 
 const facilities = [
   { label: "Telephone and internet", icon: <PhoneIcon /> },
@@ -42,6 +52,7 @@ const lodgingJsonLd = {
   image: new URL(shareImage.src, siteOrigin()).toString(),
   telephone: contactChannels.phones.map((phone) => phone.tel),
   sameAs: [facebook.profileUrl],
+  ...(directionsUrl && { hasMap: directionsUrl }),
   ...(contactChannels.coordinates && {
     geo: {
       "@type": "GeoCoordinates",
@@ -85,13 +96,16 @@ export default function Home() {
             Experience warm Himalayan hospitality in Upper Pisang, along the Annapurna Circuit.
           </p>
           <div className="hero-actions">
-            <Link className="button button-primary" href="/contact">
-              {inquiryLabel} <ArrowIcon />
-            </Link>
-            <Link className="button button-outline" href="/rooms">
-              Explore the Hotel
-            </Link>
+            <a className="button button-primary" href={`tel:${mainPhone.tel}`}>
+              <PhoneIcon /> Call the family
+            </a>
+            <a className="button button-outline" href={facebook.messengerUrl} target="_blank" rel="noopener noreferrer">
+              <MessengerIcon /> Message on Messenger<span className="visually-hidden"> (opens in a new tab)</span>
+            </a>
           </div>
+          <Link className="hero-inquire" href={inquiryPath}>
+            Or send an inquiry <ArrowIcon />
+          </Link>
         </div>
       </section>
 
@@ -102,12 +116,17 @@ export default function Home() {
             Rest well. <em>Walk further.</em>
           </h2>
           <p>
-            Nestled in Upper Pisang, Hotel Manang Marsyangdi is a family-operated Himalayan lodge welcoming
-            travelers along the Annapurna Circuit.
+            Hotel Manang Marsyangdi is a family-run lodge in Upper Pisang, directly opposite Pisang School, on
+            the Annapurna Circuit. Call or message the family to ask about a room.
+          </p>
+          <p className="intro-rating">
+            <a href="#guest-stories">
+              <strong>{googleReviews.rating}</strong> on Google from {googleReviews.count} reviews
+            </a>
           </p>
         </div>
         <div className="facilities">
-          <p className="section-kicker">Facilities reported on our signage</p>
+          <p className="section-kicker">Facilities</p>
           <ul>
             {facilities.map((item) => (
               <li key={item.label}>
@@ -116,7 +135,7 @@ export default function Home() {
               </li>
             ))}
           </ul>
-          <small>Please confirm current availability when you contact the hotel.</small>
+          <small>Please ask the family to confirm what is available when you call.</small>
         </div>
       </section>
 
@@ -138,13 +157,23 @@ export default function Home() {
           <div className="feature-copy">
             <p className="card-label">Accommodation</p>
             <h3>Rooms &amp; guesthouse stays</h3>
-            <p>Room types, bed arrangements, facilities, and pricing will appear here once confirmed.</p>
-            <Link className="button button-primary" href="/contact">
-              Inquire About a Room
-            </Link>
+            <p>
+              Rooms and cottages in the garden below the peaks. For room types, availability and prices, please call
+              or message the family and they will answer you directly.
+            </p>
+            <div className="feature-actions">
+              <a className="button button-primary" href={`tel:${mainPhone.tel}`}>
+                <PhoneIcon /> Call to ask about rooms
+              </a>
+              <Link className="text-link" href={inquiryPath}>
+                Or send an inquiry <ArrowIcon />
+              </Link>
+            </div>
           </div>
         </article>
       </section>
+
+      <GuestReviews />
 
       <section className="dining section" id="dining">
         <article className="feature-card dining-card">
@@ -152,8 +181,8 @@ export default function Home() {
             <p className="card-label">From our kitchen</p>
             <h3>Food for the trail</h3>
             <p>
-              A warm dining room and a wood-fired hearth kitchen. The confirmed menu will be shared here once
-              the hotel provides it.
+              A warm dining room and a wood-fired hearth kitchen. Ask the family about meals when you call or
+              message.
             </p>
             <Link className="text-link" href="/dining">
               Explore dining <ArrowIcon />
@@ -221,9 +250,17 @@ export default function Home() {
               <span>{hotel.landmark.text}</span>
             </p>
           </div>
-          <Link className="text-link" href="/location">
-            Plan your journey <ArrowIcon />
-          </Link>
+          {contactChannels.plusCode ? <p className="plus-code">Plus Code: {contactChannels.plusCode}</p> : null}
+          <div className="location-actions">
+            {directionsUrl ? (
+              <a className="button button-primary" href={directionsUrl} target="_blank" rel="noopener noreferrer">
+                <PinIcon /> Get directions<span className="visually-hidden"> (opens Google Maps in a new tab)</span>
+              </a>
+            ) : null}
+            <Link className="text-link" href="/location">
+              Plan your journey <ArrowIcon />
+            </Link>
+          </div>
         </div>
       </section>
 
@@ -236,14 +273,23 @@ export default function Home() {
         </div>
         <div className="inquiry-action">
           <p>Call or message the family directly. All reservations and prices are confirmed directly by management.</p>
-          <Link className="button button-primary on-dark" href="/contact">
-            {inquiryLabel} <ArrowIcon />
+          <div className="inquiry-buttons">
+            {contactChannels.phones.map((phone) => (
+              <a key={phone.tel} className="button button-primary on-dark" href={`tel:${phone.tel}`}>
+                <PhoneIcon /> Call {phone.display}
+              </a>
+            ))}
+            <a className="button button-outline on-dark" href={facebook.messengerUrl} target="_blank" rel="noopener noreferrer">
+              <MessengerIcon /> Message on Messenger<span className="visually-hidden"> (opens in a new tab)</span>
+            </a>
+          </div>
+          <Link className="inquiry-alt" href={inquiryPath}>
+            Or send an inquiry online
           </Link>
-          <a className="inquiry-alt" href={facebook.messengerUrl} target="_blank" rel="noopener noreferrer">
-            Or message us on Facebook Messenger
-          </a>
         </div>
       </section>
+
+      <MobileContactBar phoneTel={mainPhone.tel} messengerUrl={facebook.messengerUrl} />
     </main>
   );
 }
