@@ -1,0 +1,10 @@
+{
+  // Static-assets-only Worker: serves the Next.js static export in ./out.
+  // Build: `npm run build`   Deploy: `npx wrangler deploy`
+  "name": "hotel-manang-marsyangdi-upper-pisang",
+  "compatibility_date": "2026-12-17",
+  "assets": {
+    "directory": "./out",
+    "not_found_handling": "404-page"
+  }
+}
