@@ -162,7 +162,7 @@ export function ReservationInquiryForm({ phones, email }: { phones: Phone[]; ema
   if (status.kind === "success") {
     return (
       <div className="inquiry-success" role="status">
-        <h3>Thank you!</h3>
+        <h3 tabIndex={-1}>Thank you!</h3>
         <p>Thank you! Your reservation inquiry has been submitted. Our team will contact you directly regarding availability.</p>
         {status.reference ? <p className="reference">Reference: {status.reference}</p> : null}
         {!status.acknowledgment && !status.mock ? (
@@ -180,7 +180,7 @@ export function ReservationInquiryForm({ phones, email }: { phones: Phone[]; ema
   if (!SITE_KEY) {
     return (
       <div className="inquiry-unavailable" role="status">
-        <h3>Online inquiries are not available right now</h3>
+        <h3 tabIndex={-1}>Online inquiries are not available right now</h3>
         <p>Please contact the hotel directly.</p>
         <Alternatives phones={phones} email={email} />
       </div>
@@ -202,7 +202,7 @@ export function ReservationInquiryForm({ phones, email }: { phones: Phone[]; ema
 
   return (
     <form className="reservation-form" onSubmit={onSubmit} noValidate aria-labelledby="inquiry-heading">
-      <h3 id="inquiry-heading">Inquire About Your Stay</h3>
+      <h3 id="inquiry-heading" tabIndex={-1}>Inquire About Your Stay</h3>
       <p className="inquiry-disclaimer">{inquiryDisclaimer}</p>
 
       <div className="form-grid">

@@ -1,4 +1,4 @@
-"""Precompress responsive WebP variants for the static export.
+﻿"""Precompress responsive WebP variants for the static export.
 
 Masters live in images-webp/ (lossless, never deployed). Output goes to
 public/images/<slug>-<width>.webp plus src/content/image-manifest.json, which lists the
@@ -41,7 +41,7 @@ SOURCES = {
     # "hotel-garden-portrait-with-manager": "garden-portrait",
 }
 WIDTHS = (400, 640, 960, 1280, 1920)  # keep in sync with src/lib/image-loader.ts
-QUALITY = 86
+QUALITY = 76
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = os.path.join(ROOT, "images-webp")
 OUT = os.path.join(ROOT, "public", "images")

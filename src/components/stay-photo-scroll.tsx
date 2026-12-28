@@ -13,7 +13,8 @@ export function StayPhotoScroll() {
   function move(direction: -1 | 1) {
     const element = track.current;
     if (!element) return;
-    element.scrollBy({ left: direction * element.clientWidth, behavior: "smooth" });
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    element.scrollBy({ left: direction * element.clientWidth, behavior: reducedMotion ? "auto" : "smooth" });
   }
 
   function onScroll() {
@@ -28,6 +29,12 @@ export function StayPhotoScroll() {
         className="stay-photo-track"
         ref={track}
         onScroll={onScroll}
+        onKeyDown={(event) => {
+          if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
+            event.preventDefault();
+            move(event.key === "ArrowLeft" ? -1 : 1);
+          }
+        }}
         role="region"
         aria-label="Rooms and cottages photographs"
         tabIndex={0}
@@ -48,6 +55,11 @@ export function StayPhotoScroll() {
           ›
         </button>
       ) : null}
+      <div className="stay-photo-dots" aria-hidden="true">
+        {slides.map((photo, i) => (
+          <span key={photo.src} className={i === index ? "is-active" : undefined} />
+        ))}
+      </div>
       <p className="stay-photo-count" aria-live="polite">
         Photo {index + 1} of {slides.length}
       </p>

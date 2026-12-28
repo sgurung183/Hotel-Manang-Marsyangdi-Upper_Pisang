@@ -16,15 +16,27 @@ export function ContactSection({ channels, phones, publicEmail }: { channels: Ch
   // Primary CTAs link to /contact#inquiry: open the inline form when that hash is present.
   useEffect(() => {
     function openFromHash() {
-      if (window.location.hash === "#inquiry" && details.current && !details.current.open) {
-        details.current.open = true;
+      if (window.location.hash === "#inquiry" && details.current) {
+        if (!details.current.open) {
+          details.current.open = true;
+        }
+        setFormOpened(true);
         details.current.scrollIntoView({ block: "start" });
+        requestAnimationFrame(() => {
+          details.current?.querySelector<HTMLElement>(".inquiry-panel h3")?.focus({ preventScroll: true });
+        });
       }
     }
     openFromHash();
     window.addEventListener("hashchange", openFromHash);
     return () => window.removeEventListener("hashchange", openFromHash);
   }, []);
+
+  useEffect(() => {
+    if (formOpened && window.location.hash === "#inquiry") {
+      details.current?.querySelector<HTMLElement>(".inquiry-panel h3")?.focus({ preventScroll: true });
+    }
+  }, [formOpened]);
 
   const activeChannel = channels.find((channel) => channel.id === active) ?? null;
 

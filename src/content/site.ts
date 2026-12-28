@@ -92,7 +92,7 @@ export const seo = {
   faq: {
     title: "Trekker FAQ",
     description:
-      "Questions about staying at Hotel Manang Marsyangdi in Upper Pisang. Answers appear only after the hotel verifies them.",
+      "Questions about staying at Hotel Manang Marsyangdi in Upper Pisang. Find answers about rooms, meals, Wi-Fi, location and reservations.",
   },
 } as const;
 
@@ -145,32 +145,38 @@ export type FaqItem = {
 export const faqs: FaqItem[] = [
   {
     question: "What types of rooms are available?",
-    answer: null,
+    answer:
+      "We offer double-bed rooms and single-bed rooms.",
   },
   {
     question: "Is hot water available?",
-    answer: null,
+    answer:
+      "Hot showers are included in your stay. Additional hot water is available for an extra charge.",
   },
   {
     question: "Is Wi-Fi available?",
-    answer: null,
+    answer:
+      "Yes. Free Wi-Fi is available for guests staying with us.",
   },
   {
     question: "Can I get vegetarian meals?",
-    answer: null,
+    answer:
+      "Yes. We are happy to prepare vegetarian meals for you.",
   },
   {
     question: "Are blankets provided?",
-    answer: null,
+    answer:
+      "Yes. Each room has the basic necessities, including a pillow and a blanket.",
   },
   {
     question: "Can I charge electronic devices?",
-    answer: null,
+    answer:
+      "Yes. Our rooms have electrical outlets for charging your devices.",
   },
   {
     question: "How do I get to the hotel?",
     answer:
-      "Hotel Manang Marsyangdi is in Upper Pisang, Manang, Nepal, on the Annapurna Circuit. Step-by-step directions have not been confirmed yet.",
+      "Hotel Manang Marsyangdi is in Upper Pisang, Manang, Nepal, on the Annapurna Circuit. The hotel is directly opposite the Pisang school and health post.",
   },
   {
     question: "How do I reserve a room?",
