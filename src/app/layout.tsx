@@ -33,7 +33,7 @@ export const metadata: Metadata = {
     description: "Your Himalayan home in Upper Pisang, Manang, Nepal.",
     type: "website",
     locale: "en_US",
-    images: [{ url: "/images/garden-prayer-flags-1280.webp", width: 1280, height: 960, alt: "Garden, prayer flags and snow-capped peaks at Hotel Manang Marsyangdi" }],
+    images: [{ url: "/images/garden-prayer-flags-1280.webp", width: 1280, height: 960, alt: "Garden, prayer flags and snow-capped peaks at Hotel Manang Marshyangdi" }],
   },
 };
 

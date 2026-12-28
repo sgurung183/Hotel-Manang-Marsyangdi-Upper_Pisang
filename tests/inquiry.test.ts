@@ -113,7 +113,7 @@ describe("POST /api/inquiry", () => {
     assert.match(hotel.html, /Nights/);
     const guest = JSON.parse(String(emails[1].init?.body));
     assert.deepEqual(guest.to, ["ada@example.org"]);
-    assert.equal(guest.subject, "Your Stay Inquiry — Hotel Manang Marsyangdi");
+    assert.equal(guest.subject, "Your Stay Inquiry — Hotel Manang Marshyangdi");
     assert.match(guest.text, /does not constitute a confirmed reservation/);
     assert.equal(JSON.stringify(calls).includes("re_test"), true); // key only in the Authorization header
     assert.equal(String(emails[0].init && (emails[0].init.headers as Record<string, string>)["Idempotency-Key"]).startsWith("inquiry-hotel-"), true);

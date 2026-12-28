@@ -15,8 +15,8 @@ export type Channel = {
 };
 
 export const WHATSAPP_MESSAGE =
-  "Hello, I am interested in staying at Hotel Manang Marsyangdi in Upper Pisang. Could you please provide information about room availability?";
-export const EMAIL_SUBJECT = "Reservation Inquiry — Hotel Manang Marsyangdi";
+  "Hello, I am interested in staying at Hotel Manang Marshyangdi in Upper Pisang. Could you please provide information about room availability?";
+export const EMAIL_SUBJECT = "Reservation Inquiry — Hotel Manang Marshyangdi";
 
 /** Development-only: show every channel, including unverified ones, to preview the full layout. */
 const previewEnabled =

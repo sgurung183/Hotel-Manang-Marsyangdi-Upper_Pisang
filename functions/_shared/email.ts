@@ -88,13 +88,13 @@ export function guestAcknowledgment(details: Details) {
   const contactLines = [phones, email, hotel.locationLine].filter(Boolean) as string[];
   const greeting = `Dear ${headerSafe(details.data.name, 100)},`;
   const paragraphs = [
-    "Thank you for considering Hotel Manang Marsyangdi for your stay in Upper Pisang, Nepal.",
+    "Thank you for considering Hotel Manang Marshyangdi for your stay in Upper Pisang, Nepal.",
     "We have received your reservation inquiry. Our team will review your requested dates and contact you directly regarding room availability and reservation details.",
     "Please note that this acknowledgment does not constitute a confirmed reservation.",
     "We look forward to welcoming you to the Himalayas.",
   ];
   return {
-    subject: "Your Stay Inquiry — Hotel Manang Marsyangdi",
+    subject: "Your Stay Inquiry — Hotel Manang Marshyangdi",
     html: shell(
       `<p style="margin:0 0 16px">${escapeHtml(greeting)}</p>${paragraphs
         .map((p) => `<p style="margin:0 0 16px;color:#292D28;line-height:1.6">${escapeHtml(p)}</p>`)

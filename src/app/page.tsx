@@ -22,9 +22,9 @@ export const metadata: Metadata = {
   title: { absolute: seo.home.title },
   description: seo.home.description,
   alternates: { canonical: "/" },
-  twitter: { card: "summary_large_image", title: "Hotel Manang Marsyangdi", description: "Your Himalayan home in Upper Pisang, Manang, Nepal.", images: [shareImage.src] },
+  twitter: { card: "summary_large_image", title: "Hotel Manang Marshyangdi", description: "Your Himalayan home in Upper Pisang, Manang, Nepal.", images: [shareImage.src] },
   openGraph: {
-    title: "Hotel Manang Marsyangdi",
+    title: "Hotel Manang Marshyangdi",
     description: "Your Himalayan home in Upper Pisang, Manang, Nepal.",
     type: "website",
     url: "/",
@@ -117,7 +117,7 @@ export default function Home() {
             Rest well. <em>Walk further.</em>
           </h2>
           <p>
-            Hotel Manang Marsyangdi is a family-run lodge in Upper Pisang, directly opposite Pisang School, on
+            Hotel Manang Marshyangdi is a family-run lodge in Upper Pisang, directly opposite Pisang School, on
             the Annapurna Circuit. Call or message the family to ask about a room.
           </p>
           <p className="intro-rating">
