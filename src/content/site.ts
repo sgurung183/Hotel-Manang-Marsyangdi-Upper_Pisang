@@ -1,5 +1,5 @@
 export const hotel = {
-  name: "Hotel Manang Marsyangdi",
+  name: "Hotel Manang Marshyangdi",
   locationTagline: "Upper Pisang · Manang · Nepal",
   village: "Upper Pisang",
   district: "Manang",
@@ -11,7 +11,7 @@ export const hotel = {
   landmark: { label: "Nearby landmark", text: "Directly opposite Pisang School" },
   /** Location description used in the "Find us" section. */
   locationDescription:
-    "Nestled in the Himalayan village of Upper Pisang, Hotel Manang Marsyangdi is located along the Annapurna Circuit in the Manang district of Nepal, directly opposite Pisang School.",
+    "Nestled in the Himalayan village of Upper Pisang, Hotel Manang Marshyangdi is located along the Annapurna Circuit in the Manang district of Nepal, directly opposite Pisang School.",
 } as const;
 
 /** Single source of truth for public contact details. Components, the footer, structured data and the
@@ -60,39 +60,39 @@ export const inquiryLabel = "Inquire About a Stay";
 
 export const seo = {
   home: {
-    title: "Hotel Manang Marsyangdi | Upper Pisang, Annapurna Circuit",
+    title: "Hotel Manang Marshyangdi | Upper Pisang, Annapurna Circuit",
     description:
-      "Hotel Manang Marsyangdi is a family-operated hotel in Upper Pisang, Manang, on the Annapurna Circuit in Nepal.",
+      "Hotel Manang Marshyangdi is a family-operated hotel in Upper Pisang, Manang, on the Annapurna Circuit in Nepal.",
   },
   rooms: {
     title: "Rooms and accommodation",
     description:
-      "Accommodation in Upper Pisang at Hotel Manang Marsyangdi. Room types, facilities, and prices are published only after the hotel confirms them.",
+      "Accommodation in Upper Pisang at Hotel Manang Marshyangdi. Room types, facilities, and prices are published only after the hotel confirms them.",
   },
   dining: {
     title: "Restaurant and dining",
     description:
-      "Traditional dining at Hotel Manang Marsyangdi in Upper Pisang, Manang: home-cooked meals prepared over a wood-fired hearth, in a dining room warmed by a wood-burning stove.",
+      "Traditional dining at Hotel Manang Marshyangdi in Upper Pisang, Manang: home-cooked meals prepared over a wood-fired hearth, in a dining room warmed by a wood-burning stove.",
   },
   gallery: {
     title: "Gallery",
     description:
-      "Gallery for Hotel Manang Marsyangdi in Upper Pisang, Manang. Photographs of the hotel, rooms, dining room, food, and Upper Pisang.",
+      "Gallery for Hotel Manang Marshyangdi in Upper Pisang, Manang. Photographs of the hotel, rooms, dining room, food, and Upper Pisang.",
   },
   location: {
     title: "Location",
     description:
-      "Hotel Manang Marsyangdi is in Upper Pisang, Manang, Nepal, on the Annapurna Circuit. Directions and coordinates will be added when the hotel confirms them.",
+      "Hotel Manang Marshyangdi is in Upper Pisang, Manang, Nepal, on the Annapurna Circuit. Directions and coordinates will be added when the hotel confirms them.",
   },
   contact: {
     title: "Contact and reservations",
     description:
-      "Contact Hotel Manang Marsyangdi in Upper Pisang, Manang. Call, WhatsApp or message the family directly. Reservations and prices are confirmed directly by management.",
+      "Contact Hotel Manang Marshyangdi in Upper Pisang, Manang. Call, WhatsApp or message the family directly. Reservations and prices are confirmed directly by management.",
   },
   faq: {
     title: "Trekker FAQ",
     description:
-      "Questions about staying at Hotel Manang Marsyangdi in Upper Pisang. Find answers about rooms, meals, Wi-Fi, location and reservations.",
+      "Questions about staying at Hotel Manang Marshyangdi in Upper Pisang. Find answers about rooms, meals, Wi-Fi, location and reservations.",
   },
 } as const;
 
@@ -176,7 +176,7 @@ export const faqs: FaqItem[] = [
   {
     question: "How do I get to the hotel?",
     answer:
-      "Hotel Manang Marsyangdi is in Upper Pisang, Manang, Nepal, on the Annapurna Circuit. The hotel is directly opposite the Pisang school and health post.",
+      "Hotel Manang Marshyangdi is in Upper Pisang, Manang, Nepal, on the Annapurna Circuit. The hotel is directly opposite the Pisang school and health post.",
   },
   {
     question: "How do I reserve a room?",

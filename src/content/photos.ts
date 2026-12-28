@@ -95,7 +95,7 @@ export const photos = {
   yellowBlooms: photo(
     "yellow-blooms-lodge", 1448, 1086,
     "Sunlit yellow blooms and the mountain lodge",
-    "Sunlit yellow flowers beside the mountain lodge at Hotel Manang Marsyangdi.",
+    "Sunlit yellow flowers beside the mountain lodge at Hotel Manang Marshyangdi.",
     ["Hotel & Gardens"],
   ),
   alpineVillage: photo(
@@ -107,19 +107,19 @@ export const photos = {
   cottagesAndGarden: photo(
     "cottages-and-garden", 1448, 1086,
     "Colourful cottages and garden",
-    "Colourful guest cottages surrounded by a garden at Hotel Manang Marsyangdi in Upper Pisang.",
+    "Colourful guest cottages surrounded by a garden at Hotel Manang Marshyangdi in Upper Pisang.",
     ["Rooms & Cottages", "Hotel & Gardens"],
   ),
   cottagesBeneathSlope: photo(
     "cottages-beneath-mountain-slope", 1448, 1086,
     "Cottages beneath the mountain slope",
-    "A row of colourful cottages below the hillside at Hotel Manang Marsyangdi.",
+    "A row of colourful cottages below the hillside at Hotel Manang Marshyangdi.",
     ["Rooms & Cottages", "Hotel & Gardens"],
   ),
   roomTwoBeds: photo(
     "room-two-beds", 1448, 1086,
     "Wooden room with two beds",
-    "Traditional wooden twin-bed guest room at Hotel Manang Marsyangdi.",
+    "Traditional wooden twin-bed guest room at Hotel Manang Marshyangdi.",
     ["Rooms & Cottages"],
   ),
   cabinBedroom: photo(

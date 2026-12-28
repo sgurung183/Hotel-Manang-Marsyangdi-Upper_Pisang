@@ -13,7 +13,7 @@ export default function FaqPage() {
       <PageHero
         kicker="Before you walk in"
         title="Questions from the trail"
-        lede="These are questions trekkers often ask. An answer is shown only when Hotel Manang Marsyangdi has confirmed it."
+        lede="These are questions trekkers often ask. An answer is shown only when Hotel Manang Marshyangdi has confirmed it."
         photo={photos.alpineValley}
       />
       <section className="section page-section">
