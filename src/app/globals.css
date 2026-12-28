@@ -957,6 +957,26 @@ nav.footer-col a,
   font-style: italic;
 }
 
+.footer-bottom .footer-credit {
+  margin-top: 6px;
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  color: rgba(247, 243, 234, 0.42);
+}
+
+.footer-bottom .footer-credit a {
+  color: inherit;
+  text-decoration: none;
+  border-bottom: 1px solid rgba(184, 154, 96, 0.3);
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.footer-bottom .footer-credit a:hover,
+.footer-bottom .footer-credit a:focus-visible {
+  color: var(--gold);
+  border-color: var(--gold);
+}
+
 @media (max-width: 900px) {
   .footer-columns {
     grid-template-columns: repeat(2, minmax(0, 1fr));
