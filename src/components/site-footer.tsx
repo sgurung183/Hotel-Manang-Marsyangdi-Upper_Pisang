@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { contactChannels, facebook, hotel, inquiryLabel, inquiryPath } from "@/content/site";
+import { siteCredit } from "@/content/credit";
 import { photoNote } from "@/content/photo-note";
 import { getChannels, getPublicEmail } from "@/lib/contact";
 import { CopyrightYear } from "@/components/copyright-year";
@@ -106,6 +107,13 @@ export function SiteFooter() {
           </p>
           <p className="footer-photo-note">{photoNote}</p>
           <p className="footer-closing">With warmth from the Himalayas.</p>
+          <p className="footer-credit">
+            {siteCredit.prefix}{" "}
+            <a href={siteCredit.href} target="_blank" rel="noopener noreferrer">
+              {siteCredit.name}
+              <span className="visually-hidden"> (opens in a new tab)</span>
+            </a>
+          </p>
         </div>
       </div>
     </footer>
