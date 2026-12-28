@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { contactChannels, facebook, hotel, inquiryLabel, inquiryPath } from "@/content/site";
+import { photoNote } from "@/content/photo-note";
 import { getChannels, getPublicEmail } from "@/lib/contact";
 import { CopyrightYear } from "@/components/copyright-year";
 import {
@@ -103,6 +104,7 @@ export function SiteFooter() {
           <p>
             © <CopyrightYear /> {hotel.name}. Reservations are confirmed directly by management.
           </p>
+          <p className="footer-photo-note">{photoNote}</p>
           <p className="footer-closing">With warmth from the Himalayas.</p>
         </div>
       </div>

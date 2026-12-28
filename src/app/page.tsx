@@ -5,6 +5,7 @@ import { ArrowIcon, MessengerIcon, PhoneIcon, PinIcon, ShowerIcon, WifiIcon } fr
 import { MobileContactBar } from "@/components/mobile-contact-bar";
 import { GoogleMap } from "@/components/google-map";
 import { GuestReviews } from "@/components/guest-reviews";
+import { ScrollReveal } from "@/components/scroll-reveal";
 import { StayPhotoScroll } from "@/components/stay-photo-scroll";
 import { contactChannels, facebook, hotel, inquiryPath, seo, siteOrigin } from "@/content/site";
 import { googleReviews } from "@/content/reviews";
@@ -289,6 +290,7 @@ export default function Home() {
         </div>
       </section>
 
+      <ScrollReveal />
       <MobileContactBar phoneTel={mainPhone.tel} messengerUrl={facebook.messengerUrl} />
     </main>
   );

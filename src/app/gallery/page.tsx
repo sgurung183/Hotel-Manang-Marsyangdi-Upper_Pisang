@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { GalleryGrid } from "@/components/gallery-grid";
 import { PageHero } from "@/components/page-hero";
 import { galleryItems, photos } from "@/content/photos";
+import { photoNote } from "@/content/photo-note";
 import { seo } from "@/content/site";
 import { pageMetadata } from "@/lib/metadata";
 
@@ -18,6 +19,7 @@ export default function GalleryPage() {
       />
       <section className="section page-section">
         <GalleryGrid items={galleryItems} />
+        <p className="photo-note">{photoNote}</p>
       </section>
     </main>
   );

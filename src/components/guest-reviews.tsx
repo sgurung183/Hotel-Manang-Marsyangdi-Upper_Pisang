@@ -87,7 +87,7 @@ export function GuestReviews() {
           Words from <em>fellow trekkers.</em>
         </h2>
         <p className="reviews-summary">
-          <strong>{googleReviews.rating}</strong> <Stars count={4} /> from {googleReviews.count} Google reviews
+          <strong>{googleReviews.rating} out of 5</strong> from {googleReviews.count} Google reviews
         </p>
       </div>
 

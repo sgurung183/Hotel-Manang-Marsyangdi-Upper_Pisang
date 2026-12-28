@@ -11,6 +11,7 @@ export function GalleryGrid({ items }: { items: GalleryItem[] }) {
   const [activeId, setActiveId] = useState<string | null>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
   const dialogRef = useRef<HTMLDivElement>(null);
+  const swipeStart = useRef<number | null>(null);
   const triggerRef = useRef<HTMLElement | null>(null);
   const visibleRef = useRef<GalleryItem[]>([]);
   const indexRef = useRef(-1);
@@ -143,6 +144,16 @@ export function GalleryGrid({ items }: { items: GalleryItem[] }) {
             aria-modal="true"
             aria-labelledby={titleId}
             onClick={(event) => event.stopPropagation()}
+            onTouchStart={(event) => {
+              swipeStart.current = event.touches[0].clientX;
+            }}
+            onTouchEnd={(event) => {
+              const start = swipeStart.current;
+              swipeStart.current = null;
+              if (start === null) return;
+              const dx = event.changedTouches[0].clientX - start;
+              if (Math.abs(dx) > 50) step(dx < 0 ? 1 : -1);
+            }}
           >
             <p id={titleId}>{active.caption}</p>
             <Image

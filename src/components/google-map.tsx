@@ -1,7 +1,13 @@
-import { contactChannels, hotel } from "@/content/site";
+"use client";
 
-/** Embeds Google Maps without an API key. Uses confirmed coordinates when available, otherwise a search for the village only (a hotel-name search matched a wrong place). */
+import { useState } from "react";
+import { contactChannels, hotel } from "@/content/site";
+import { PinIcon } from "@/components/icons";
+
+/** Embeds Google Maps without an API key. Uses confirmed coordinates when available, otherwise a search for the village only (a hotel-name search matched a wrong place).
+ * The map loads only after a tap, so Google's scripts do not slow the page down on weak mobile connections. */
 export function GoogleMap({ className }: { className?: string }) {
+  const [loaded, setLoaded] = useState(false);
   const coords = contactChannels.coordinates;
   const query = coords
     ? `${coords.latitude},${coords.longitude}`
@@ -10,13 +16,22 @@ export function GoogleMap({ className }: { className?: string }) {
 
   return (
     <div className={`map-embed ${className ?? ""}`}>
-      <iframe
-        src={src}
-        title={`Map showing ${hotel.name} in ${hotel.village}, ${hotel.district}`}
-        loading="lazy"
-        referrerPolicy="no-referrer-when-downgrade"
-        allowFullScreen
-      />
+      {loaded ? (
+        <iframe
+          src={src}
+          title={`Map showing ${hotel.name} in ${hotel.village}, ${hotel.district}`}
+          referrerPolicy="no-referrer-when-downgrade"
+          allowFullScreen
+        />
+      ) : (
+        <button type="button" className="map-load" onClick={() => setLoaded(true)}>
+          <PinIcon />
+          <strong>Show the map</strong>
+          <span>
+            {hotel.village}, {hotel.district}
+          </span>
+        </button>
+      )}
     </div>
   );
 }
