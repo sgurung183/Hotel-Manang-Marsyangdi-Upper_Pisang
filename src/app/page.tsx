@@ -279,9 +279,6 @@ export default function Home() {
               <MessengerIcon /> Message on Messenger<span className="visually-hidden"> (opens in a new tab)</span>
             </a>
           </div>
-          <Link className="inquiry-alt" href={inquiryPath}>
-            Or send an inquiry online
-          </Link>
         </div>
       </section>
 
