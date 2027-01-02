@@ -3016,3 +3016,11 @@ h2,
 h3 {
   text-wrap: balance;
 }
+
+/* Homepage section headings no longer have a kicker above them; give them room below */
+.intro-lead > h2,
+.section-heading h2,
+.location-copy > h2,
+.inquiry h2 {
+  margin-bottom: 18px;
+}
