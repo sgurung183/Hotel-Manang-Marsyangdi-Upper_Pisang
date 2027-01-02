@@ -1,42 +1,16 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useState } from "react";
 import { ContactMethodCard } from "@/components/contact-method-card";
 import { CopyButton } from "@/components/copy-button";
-import { ReservationInquiryForm, type Phone } from "@/components/reservation-inquiry-form";
 import { facebook, hotel } from "@/content/site";
 import type { Channel, ChannelId } from "@/lib/contact";
 
-/** The primary contact destination: reservation inquiry plus direct Viber, WhatsApp, email and telephone. */
-export function ContactSection({ channels, phones, publicEmail }: { channels: Channel[]; phones: Phone[]; publicEmail: string | null }) {
-  const details = useRef<HTMLDetailsElement>(null);
-  const [formOpened, setFormOpened] = useState(false);
+type Phone = { display: string; tel: string };
+
+/** The primary contact destination: telephone and Messenger (plus other verified channels). */
+export function ContactSection({ channels, phones }: { channels: Channel[]; phones: Phone[] }) {
   const [active, setActive] = useState<ChannelId | null>(null);
-
-  // Primary CTAs link to /contact#inquiry: open the inline form when that hash is present.
-  useEffect(() => {
-    function openFromHash() {
-      if (window.location.hash === "#inquiry" && details.current) {
-        if (!details.current.open) {
-          details.current.open = true;
-        }
-        setFormOpened(true);
-        details.current.scrollIntoView({ block: "start" });
-        requestAnimationFrame(() => {
-          details.current?.querySelector<HTMLElement>(".inquiry-panel h3")?.focus({ preventScroll: true });
-        });
-      }
-    }
-    openFromHash();
-    window.addEventListener("hashchange", openFromHash);
-    return () => window.removeEventListener("hashchange", openFromHash);
-  }, []);
-
-  useEffect(() => {
-    if (formOpened && window.location.hash === "#inquiry") {
-      details.current?.querySelector<HTMLElement>(".inquiry-panel h3")?.focus({ preventScroll: true });
-    }
-  }, [formOpened]);
 
   const activeChannel = channels.find((channel) => channel.id === active) ?? null;
 
@@ -49,19 +23,7 @@ export function ContactSection({ channels, phones, publicEmail }: { channels: Ch
           Whether you&rsquo;re planning your Himalayan adventure or already on the trail, we&rsquo;re here to help.
         </p>
 
-        <details
-          id="inquiry"
-          ref={details}
-          className="inquiry-disclosure"
-          onToggle={(event) => {
-            if (event.currentTarget.open) setFormOpened(true);
-          }}
-        >
-          <summary className="button button-primary">Send Reservation Inquiry</summary>
-          <div className="inquiry-panel">{formOpened ? <ReservationInquiryForm phones={phones} email={publicEmail} /> : null}</div>
-        </details>
-
-        <p className="contact-or">Or connect with us directly</p>
+        <p className="contact-or">Call or message us directly</p>
 
         <div className={`contact-cards cards-${channels.length}`}>
           {channels.map((channel) => (

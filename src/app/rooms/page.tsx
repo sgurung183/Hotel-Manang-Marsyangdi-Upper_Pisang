@@ -15,7 +15,7 @@ export default function RoomsPage() {
       <PageHero
         kicker="Stay with us"
         title="Rooms and accommodation"
-        lede="Take a look inside our wooden guest rooms and around the cottages. For room details, rates and availability for your dates, send us an inquiry."
+        lede="Take a look inside our wooden guest rooms and around the cottages. For room details, rates and availability for your dates, call or message us."
         photo={photos.cottagesAndGarden}
       >
         <div className="page-hero-actions">
