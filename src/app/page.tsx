@@ -112,7 +112,6 @@ export default function Home() {
 
       <section className="intro section" aria-labelledby="intro-title">
         <div className="intro-lead">
-          <p className="section-kicker">Welcome</p>
           <h2 id="intro-title">
             Rest well. <em>Walk further.</em>
           </h2>
@@ -143,7 +142,6 @@ export default function Home() {
       <section className="stay section surface" id="stay">
         <div className="section-heading">
           <div>
-            <p className="section-kicker">Stay with us</p>
             <h2>
               Simple comforts, <em>mountain views.</em>
             </h2>
@@ -204,7 +202,6 @@ export default function Home() {
       <section className="surroundings section surface" aria-labelledby="surroundings-title">
         <div className="section-heading">
           <div>
-            <p className="section-kicker">Surroundings</p>
             <h2 id="surroundings-title">
               Upper Pisang, <em>under the peaks.</em>
             </h2>
@@ -239,7 +236,6 @@ export default function Home() {
       <section className="location section" id="location">
         <GoogleMap className="location-art" />
         <div className="location-copy">
-          <p className="section-kicker">Find us</p>
           <h2>
             Upper Pisang, <em>Manang.</em>
           </h2>
@@ -267,7 +263,6 @@ export default function Home() {
 
       <section className="inquiry" id="inquiry">
         <div>
-          <p className="section-kicker">Plan your stay</p>
           <h2>
             We look forward <em>to welcoming you.</em>
           </h2>
