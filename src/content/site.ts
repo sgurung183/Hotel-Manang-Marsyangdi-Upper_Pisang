@@ -55,7 +55,7 @@ export const primaryNav = [
 export const footerNav = [...primaryNav, { label: "FAQ", href: "/faq" }] as const;
 
 /** Primary reservation CTAs open the inline inquiry form on the contact page. */
-export const inquiryPath = "/contact#inquiry";
+export const inquiryPath = "/contact";
 export const inquiryLabel = "Inquire About a Stay";
 
 export const seo = {
